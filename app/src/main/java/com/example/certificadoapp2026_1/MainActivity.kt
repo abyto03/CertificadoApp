@@ -1,28 +1,17 @@
 package com.example.certificadoapp2026_1
 
-import android.media.Image
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.content.MediaType.Companion.Image
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.Role.Companion.Image
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -38,7 +27,10 @@ class MainActivity : ComponentActivity() {
             CertificadoApp20261Theme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     CertificatingCourse(
-                        name = "Android",
+                        name = "Abraham Rodríguez Martínez",
+                        hours = 2,
+                        course = "PUMAS",
+                        department = "Club Universidad Nacional",
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -50,118 +42,115 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun CertificatingCourse(
     name: String,
-    modifier: Modifier = Modifier)
-{
+    hours: Int,
+    course: String,
+    department: String,
+    modifier: Modifier = Modifier
+) {
     Column(
         modifier = modifier
             .fillMaxSize()
             .padding(10.dp),
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
+
 
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ){
-
+            horizontalArrangement = Arrangement.SpaceAround
+        ) {
             Image(
                 painter = painterResource(id = R.drawable.mini_logo_pumas),
                 contentDescription = null,
-                modifier = Modifier.height(50.dp)
+                modifier = Modifier.size(50.dp, 50.dp)
             )
 
-            // Frase en el centro
             Text(
-                text = "Club Universidad Nacional",
+                text = department,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.weight(1f)
+                textAlign = TextAlign.Center
             )
 
-            // Segundo logo
             Image(
-                painter = painterResource(id = R.drawable.mini_logo_pumas),
+                painter = painterResource(id = R.drawable.unam_logo_dorado),
                 contentDescription = null,
-                modifier = Modifier.height(50.dp)
+                modifier = Modifier.size(50.dp, 50.dp)
             )
         }
 
+
         Text(
-            text = "Este certificado reconoce oficialmente a:",
-            modifier = modifier.fillMaxWidth(),
+            text = "Este certificado es presentado a :",
+            modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center
-
-
         )
+
+
         Box(
+            modifier = Modifier.fillMaxWidth(),
             contentAlignment = Alignment.Center
         ) {
-
             Image(
-                painter =
-                    painterResource(
-                        id = R.drawable.unam_logo_dorado
-                    ),
+                painter = painterResource(id = R.drawable.unam_logo_dorado),
                 contentDescription = null,
-                modifier = modifier.fillMaxWidth(),
-                alpha = 0.1F
-
+                modifier = Modifier.fillMaxWidth(),
+                alpha = 0.1f
             )
             Text(
                 text = name,
-                fontSize = 20.sp,
+                fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
-                modifier = modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center
             )
         }
-        Spacer(
-            modifier = modifier.height(10.dp))
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+
         Text(
-            text = "como jugador del club de fútbol",
-            modifier = modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center
-        )
-        Text(
-            text = "PUMAS",
-            fontSize = 35.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = modifier.fillMaxWidth(),
+            text = "como jugador por $hours temporadas del club",
+            modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center
         )
 
-        Spacer(
-            modifier = Modifier.height(24.dp)
+
+        Text(
+            text = course,
+            fontSize = 35.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center
         )
+
+        Spacer(modifier = Modifier.height(24.dp))
+
 
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
+                .padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ){
-            Column (
-
-            )
-            {
+            horizontalArrangement = Arrangement.SpaceAround
+        ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
                     text = "Miguel Mejía",
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center
-
-
                 )
                 Text(
                     text = "Presidente Deportivo",
                     fontSize = 12.sp,
-                    textAlign = TextAlign.Center,
+                    textAlign = TextAlign.Center
                 )
+                Spacer(modifier = Modifier.height(8.dp))
                 Image(
                     painter = painterResource(id = R.drawable.firma1buena),
                     contentDescription = null,
@@ -169,36 +158,38 @@ fun CertificatingCourse(
                 )
             }
 
-            Column(
-            )
-            {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
                     text = "Luis Saracho",
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center,
+                    textAlign = TextAlign.Center
                 )
                 Text(
                     text = "Inteligencia Deportiva",
                     fontSize = 12.sp,
-                    textAlign = TextAlign.Center,
+                    textAlign = TextAlign.Center
                 )
+                Spacer(modifier = Modifier.height(8.dp))
                 Image(
                     painter = painterResource(id = R.drawable.firma2),
                     contentDescription = null,
                     modifier = Modifier.height(50.dp)
                 )
             }
-
         }
     }
-
 }
 
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
     CertificadoApp20261Theme {
-        CertificatingCourse("Abraham Rodríguez Martínez")
+        CertificatingCourse(
+            name = "Abraham Rodríguez Martínez",
+            hours = 2,
+            course = "PUMAS",
+            department = "Club Universidad Nacional"
+        )
     }
 }
